@@ -1,0 +1,134 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─────────────────────────────────────────────────────────────
+   Color system (RGB channels so Tailwind can add opacity).
+   Warm ivory paper · deep ink-blue text · muted plum accent ·
+   dusty rose details · sage / steel support.
+   ───────────────────────────────────────────────────────────── */
+:root {
+  --bg: 250 247 243;       /* #FAF7F3 warm ivory */
+  --surface: 255 253 251;  /* #FFFDFB */
+  --ink: 30 42 68;         /* #1E2A44 deep navy */
+  --muted: 93 104 120;     /* #5D6878 */
+  --plum: 122 91 140;      /* #7A5B8C muted plum */
+  --rose: 194 144 159;     /* #C2909F dusty rose (decorative only) */
+  --sage: 159 177 166;     /* #9FB1A6 sage */
+  --steel: 138 150 166;    /* #8A96A6 steel gray */
+  --line: 232 225 218;     /* #E8E1DA very soft warm border */
+  --blush: 244 237 239;    /* soft plum-rose wash */
+  --on-plum: 255 253 251;
+  color-scheme: light;
+}
+
+/* Dark theme: deep plum-ink, never pure black */
+.dark,
+:root[data-theme="dark"] {
+  --bg: 28 25 36;
+  --surface: 37 33 47;
+  --ink: 238 234 243;
+  --muted: 174 167 189;
+  --plum: 198 170 216;
+  --rose: 222 174 190;
+  --sage: 164 186 174;
+  --steel: 150 160 178;
+  --line: 61 55 76;
+  --blush: 47 41 59;
+  --on-plum: 28 25 36;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not(.light):not([data-theme="light"]) {
+    --bg: 28 25 36;
+    --surface: 37 33 47;
+    --ink: 238 234 243;
+    --muted: 174 167 189;
+    --plum: 198 170 216;
+    --rose: 222 174 190;
+    --sage: 164 186 174;
+    --steel: 150 160 178;
+    --line: 61 55 76;
+    --blush: 47 41 59;
+    --on-plum: 28 25 36;
+    color-scheme: dark;
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 88px;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-bg font-sans text-ink antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    transition: background-color 0.35s ease, color 0.35s ease;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display text-ink;
+    text-wrap: balance;
+  }
+  ::selection { background: rgb(var(--rose) / 0.35); }
+  :focus-visible { outline: 2px solid rgb(var(--plum)); outline-offset: 3px; border-radius: 4px; }
+}
+
+@layer components {
+  .page-x {
+    padding-left: max(20px, env(safe-area-inset-left, 0px));
+    padding-right: max(20px, env(safe-area-inset-right, 0px));
+  }
+  @media (min-width: 768px) {
+    .page-x {
+      padding-left: max(40px, env(safe-area-inset-left, 0px));
+      padding-right: max(40px, env(safe-area-inset-right, 0px));
+    }
+  }
+  .label { @apply text-[0.78rem] font-semibold tracking-[0.08em] text-muted; }
+  /* animated underline */
+  .link-underline {
+    background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0% 1px;
+    transition: background-size 0.35s cubic-bezier(.2,.7,.2,1), color 0.2s ease;
+  }
+  .link-underline:hover,
+  .group:hover .link-underline { background-size: 100% 1px; }
+}
+
+/* ─── Theme toggle label ─── */
+.dark-only { display: none; }
+.dark .dark-only { display: inline-flex; }
+.dark .light-only { display: none; }
+
+/* ─── Reveal on scroll (only when JS + motion are available) ─── */
+[data-reveal] {
+  transition: opacity 0.8s cubic-bezier(.2,.7,.2,1), transform 0.8s cubic-bezier(.2,.7,.2,1);
+  transition-delay: var(--d, 0ms);
+}
+html.motion:not(.reveal-all) [data-reveal]:not(.is-in) {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+/* ─── Hero signature: data-flow lines drawn once on load ─── */
+.flow-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+html.motion .flow-line {
+  animation: draw 2.2s cubic-bezier(.4,.1,.2,1) both;
+  animation-delay: var(--d, 0ms);
+}
+html.motion .flow-node {
+  animation: node-in 0.6s ease-out both;
+  animation-delay: var(--d, 0ms);
+}
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes node-in { from { opacity: 0; transform: scale(0.4); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  [data-reveal] { opacity: 1 !important; transform: none !important; }
+}

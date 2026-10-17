@@ -1,0 +1,174 @@
+% ============================================================
+%  CV – AYA HAITI – PFE (version générale + version portfolio)
+%  1 SEULE PAGE A4 – ATS-friendly – pdfLaTeX ou XeLaTeX
+% ============================================================
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage[top=0.9cm,bottom=0.7cm,left=1.6cm,right=1.6cm]{geometry}
+\usepackage[usenames,dvipsnames]{xcolor}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{iftex}
+
+% ============================================================
+%  RÉGLAGES RAPIDES
+% ============================================================
+% Version PUBLIQUE (portfolio) : \publiquetrue  -> sans numéro de téléphone
+% Version CANDIDATURE (envoi direct) : \publiquefalse -> avec téléphone
+\newif\ifpublique
+\publiquefalse
+
+% Lien du portfolio : laisse vide tant que le site n'est pas en ligne
+% Exemple : \newcommand{\portfolio}{ayahaiti.tech}
+\newcommand{\portfolio}{}
+
+% --- Texte sélectionnable / ATS (pdfLaTeX) ---
+\ifPDFTeX
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+\fi
+
+\definecolor{navy}{HTML}{14325C}
+
+\hypersetup{
+  colorlinks=true, urlcolor=black, linkcolor=black,
+  pdftitle={CV - Aya Haiti}, pdfauthor={Aya Haiti}
+}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.0}
+\frenchbsetup{StandardLists=true}
+
+% --- Espacements ---
+\newcommand{\sectionbefore}{6pt}
+\newcommand{\sectionafter}{3pt}
+\newcommand{\entrygap}{3pt}
+
+\titleformat{\section}{\color{navy}\normalsize\bfseries}{}{0em}{}[\vspace{-1pt}{\color{navy}\titlerule[0.7pt]}]
+\titlespacing*{\section}{0pt}{\sectionbefore}{\sectionafter}
+
+\setlist[itemize]{leftmargin=1.1em,itemsep=1pt,topsep=1.5pt,parsep=0pt,partopsep=0pt}
+
+% \entree{Titre}{Date}{Sous-titre}{Lieu}
+\newcommand{\entree}[4]{%
+  {\bfseries #1}\hfill{\bfseries #2}\\[0pt]
+  {\itshape #3}\hfill{\itshape #4}\par}
+% \projet{Titre}{Année}{Technologies}
+\newcommand{\projet}[3]{%
+  {\bfseries #1}\hfill{\bfseries #2}\\[0pt]
+  {\small\itshape Technologies : #3}\par}
+
+\begin{document}
+
+% ============================ EN-TÊTE ============================
+\noindent
+\begin{minipage}[c]{0.74\textwidth}
+  \raggedright
+  {\color{navy}\fontsize{26}{30}\selectfont\bfseries AYA HAITI}\\[3pt]
+  {\normalsize\bfseries Élève ingénieure en Transformation Digitale \& Intelligence Artificielle}\\[2pt]
+  {Data \textbullet{} IA \textbullet{} Automatisation \textbullet{} LLMs \;|\; Recherche PFE}\\[5pt]
+  {\small Mohammedia, Maroc
+  \ifpublique\else \;|\; +212 752-193439\fi
+  \;|\; \href{mailto:ayahaiti2005@gmail.com}{ayahaiti2005@gmail.com}}\\[2pt]
+  {\small \href{https://www.linkedin.com/in/aya-haiti-530878365}{linkedin.com/in/aya-haiti-530878365}
+  \;|\; \href{https://github.com/aya-haiti}{github.com/aya-haiti}%
+  \if\relax\detokenize\expandafter{\portfolio}\relax\else
+    \;|\; \href{https://\portfolio}{\portfolio}\fi}
+\end{minipage}%
+\hfill
+\begin{minipage}[c]{0.22\textwidth}
+  \raggedleft
+  \IfFileExists{photo.jpg}{\includegraphics[width=2.8cm]{photo.jpg}}{}
+\end{minipage}
+
+% ============================ PROFIL ============================
+\section{PROFIL}
+Élève ingénieure en dernière année en Transformation Digitale et Intelligence Artificielle à l'ENSAH, avec une expérience pratique en Data Engineering, IA, LLMs et automatisation. Expérience chez JESA sur l'extraction, la standardisation et le contrôle qualité de données techniques. À la recherche d'un \textbf{PFE} en Data, IA, automatisation ou transformation digitale.
+
+% ===================== EXPÉRIENCE PROFESSIONNELLE =====================
+\section{EXPÉRIENCE PROFESSIONNELLE}
+\entree{JESA S.A}{Juil. 2026 -- Sept. 2026}{Project Information Management (PIM) Intern | AI \& Digital Transformation}{Casablanca, Maroc (hybride)}
+\begin{itemize}
+  % >>> À CHIFFRER : remplace les lignes ci-dessous par les versions commentées
+  %     dès que tu as tes chiffres (XX = à compléter) <<<
+  % \item Développé un pipeline Python / Gemini Vision automatisant l'extraction d'attributs techniques de XX PDF industriels (XX \% de temps gagné vs saisie manuelle).
+  % \item Implémenté un mapping CFIHOS (exact, fuzzy, embeddings, validation LLM) atteignant XX \% de correspondances validées.
+  \item Développé un pipeline Python / Gemini Vision pour automatiser l'extraction d'attributs techniques de PDF industriels.
+  \item Nettoyé, standardisé et dédupliqué les données pour améliorer leur qualité et leur exploitabilité.
+  \item Implémenté un mapping CFIHOS : exact et fuzzy matching, embeddings sémantiques, validation LLM.
+  \item Mis en place traçabilité, contrôle qualité et export structuré vers Excel.
+\end{itemize}
+{\small\itshape Technologies : Python, LangChain, Gemini, LLMs, RapidFuzz, Sentence Transformers, CFIHOS, Excel}
+
+\vspace{\entrygap}
+\entree{SDCC (filiale de SAMIR)}{Juil. 2025 -- Août 2025}{Stagiaire développement web}{}
+\begin{itemize}
+  \item Développé une interface web administrative (Next.js, TypeScript, Tailwind CSS).
+  \item Intégré formulaires et base MySQL (PHP) pour gérer actualités, produits et informations techniques.
+\end{itemize}
+
+% ============================ PROJETS ============================
+\section{PROJETS}
+% Lien GitHub court et cliquable à côté du titre / Short clickable GitHub link next to the title
+\newcommand{\gh}[1]{\enspace{\small\normalfont\href{#1}{\color{navy}GitHub}}}
+\projet{Job Intelligent -- Pipeline d'ingestion de données\gh{https://github.com/aya-haiti/job-intelligent-data-pipeline}}{2025}{Python, Pandas, Airflow, MinIO, PostgreSQL, Docker, Power BI, NLP}
+\begin{itemize}
+  \item Conçu un pipeline multi-sources (Kaggle, France Travail, Rekrute, Adzuna) avec nettoyage et standardisation.
+  \item Structuré un Data Lake (Bronze, Silver, Archive, Gold) et un Data Warehouse PostgreSQL en étoile.
+\end{itemize}
+
+\vspace{\entrygap}
+\projet{Chatbot Génie Logiciel -- Seq2Seq / Fine-Tuning / RAG\gh{https://github.com/aya-haiti/software-engineering-rag-chatbot}}{2025}{Python, PyTorch, FLAN-T5, FAISS, BM25, LoRA, Gradio}
+\begin{itemize}
+  \item Comparé Seq2Seq, fine-tuning FLAN-T5 et RAG hybride : ROUGE-L de 0,67 et similarité sémantique de 0,94.
+  \item Réduit les hallucinations par récupération de contexte ; interface bilingue FR/EN.
+\end{itemize}
+
+\vspace{\entrygap}
+\projet{Prédiction CAN 2025 -- Machine Learning\gh{https://github.com/aya-haiti/can-2025-prediction}}{2025}{Python, scikit-learn, Random Forest, Pandas}
+\begin{itemize}
+  \item Exploité +8\,000 matchs historiques : feature engineering, Random Forest et simulation Monte-Carlo du tournoi.
+\end{itemize}
+
+\vspace{\entrygap}
+\projet{Cabinet médical -- Module Odoo 16\gh{https://github.com/aya-haiti/odoo-medical-management}}{2024}{Python, XML, PostgreSQL, Docker}
+\begin{itemize}
+  \item Développé un module complet (patients, rendez-vous, ordonnances) déployé avec Docker.
+\end{itemize}
+
+\vspace{\entrygap}
+{\bfseries Autre projet :} ATTENDIFY\gh{https://github.com/aya-haiti/attendify-face-recognition}, présence par reconnaissance faciale (Python, Dlib, Haar Cascade, MySQL, 2024).
+
+% ============================ FORMATION ============================
+\section{FORMATION}
+\entree{ENSA Al Hoceima}{2022 -- 2027}{Cycle Ingénieur -- Transformation Digitale et Intelligence Artificielle (5\textsuperscript{e} année)}{Al Hoceima, Maroc}
+\vspace{2pt}
+{\bfseries Baccalauréat Sciences Mathématiques} \,--\, {\itshape Lycée Al Joulane, Mohammedia}\hfill{\bfseries 2022}\par
+
+% ============================ COMPÉTENCES ============================
+\section{COMPÉTENCES TECHNIQUES}
+\begin{itemize}[leftmargin=0pt,label={},itemsep=1.5pt]
+  \item \textbf{Data \& Automatisation :} Python, SQL, Pandas, NumPy, ETL, Apache Airflow, PostgreSQL, MinIO, Power BI
+  \item \textbf{IA / ML :} scikit-learn, PyTorch, TensorFlow, Random Forest, OpenCV
+  \item \textbf{NLP / LLMs :} LangChain, Gemini, Hugging Face, Sentence Transformers, FAISS, BM25, Cross-Encoder
+  \item \textbf{Big Data :} Hadoop (notions académiques)
+  \item \textbf{Plateformes \& Déploiement :} Docker, Git / GitHub
+  \item \textbf{Web / Digital :} Java, Next.js, TypeScript, PHP, MySQL, Odoo 16
+\end{itemize}
+
+% ======================= LANGUES & ENGAGEMENT =======================
+\section{LANGUES \& ENGAGEMENT ASSOCIATIF}
+\begin{itemize}[leftmargin=0pt,label={},itemsep=1.5pt]
+  \item \textbf{Langues :} Arabe (langue maternelle) \;|\; Français (courant) \;|\; Anglais (courant)
+  \item \textbf{Bénévole -- Accompagnement social,} Arriaya pour Handicapé, Mohammedia \hfill 2023 -- présent
+\end{itemize}
+
+\end{document}

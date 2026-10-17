@@ -1,0 +1,128 @@
+import type { Lang } from "@/i18n/config";
+
+// Text drawn inside the project illustrations.
+const en = {
+  extraction: {
+    aria: "Pipeline from industrial documents through extraction, cleaning, standardization and CFIHOS mapping to export",
+    documents: "Documents",
+    steps: ["Extraction", "Cleaning", "Standardize", "CFIHOS map"],
+    mapped: "Mapped attributes",
+    export: "Export",
+    traceable: ["traceable", "to source"],
+    matched: "matched",
+    review: "to review",
+  },
+  data: {
+    aria: "Four job sources orchestrated by Airflow into a MinIO data lake, loaded into PostgreSQL and served to Power BI and a recommendation layer",
+    sources: "Sources",
+    lake: "MinIO data lake",
+    layers: [["Bronze", "raw"], ["Silver", "clean"], ["Gold", "ready"]],
+    orchestration: "Orchestration · Apache Airflow",
+    star: "star schema",
+    serving: "Serving",
+    recommendation: "Recommendation layer",
+  },
+  rag: {
+    aria: "Three approaches compared: Seq2Seq, fine-tuned FLAN-T5 and hybrid RAG. Reported scores: ROUGE-L 0.6696, ROUGE-1 0.6864, semantic similarity 0.9449.",
+    approach: "Approach",
+    notes: ["with attention", "fine-tuned · LoRA", "FAISS + BM25"],
+    reported: "Reported evaluation",
+    scale: "scores on a 0 – 1 scale",
+    semantic: "Semantic sim.",
+  },
+  can: {
+    aria: "Schematic tournament bracket, a card showing over 8,000 historical matches feeding a Random Forest, and an illustrative Monte Carlo distribution",
+    bracket: "Simulated bracket",
+    champion: "champion",
+    training: "Training data",
+    matches: "historical matches",
+    steps: ["Feature engineering", "Random Forest", "Monte Carlo runs"],
+    curve: "Win probability across simulations",
+    illustrative: "illustrative shape",
+  },
+  attendify: {
+    aria: "Attendance app mock-up with an abstract face capture area, a recognition result and an attendance list with anonymous labels",
+    camera: "Camera · live",
+    recognition: "Recognition",
+    match: "Match confirmed · Student 04",
+    attendance: "Attendance",
+    session: "Session · 08:30",
+    student: "Student",
+    present: "Present",
+    absent: "Absent",
+    saved: "Saved to MySQL",
+  },
+  odoo: {
+    aria: "Clinic workflow from patients to appointments, consultations and prescriptions, with doctors, inside an access control boundary",
+    access: "Access control · user roles",
+    flow: ["Patients", "Appointments", "Consultations", "Prescriptions"],
+    doctors: "Doctors",
+    module: "Odoo 16 · clinic module",
+    data: "PostgreSQL · Docker",
+  },
+};
+
+const fr: typeof en = {
+  extraction: {
+    aria: "Pipeline allant des documents industriels à l’export : extraction, nettoyage, standardisation et mapping CFIHOS",
+    documents: "Documents",
+    steps: ["Extraction", "Nettoyage", "Standardis.", "Mapping CFIHOS"],
+    mapped: "Attributs mappés",
+    export: "Export",
+    traceable: ["traçables", "jusqu’à la source"],
+    matched: "validé",
+    review: "à vérifier",
+  },
+  data: {
+    aria: "Quatre sources d’offres orchestrées par Airflow vers un data lake MinIO, chargées dans PostgreSQL puis exploitées par Power BI et une couche de recommandation",
+    sources: "Sources",
+    lake: "Data lake MinIO",
+    layers: [["Bronze", "brut"], ["Silver", "nettoyé"], ["Gold", "prêt"]],
+    orchestration: "Orchestration · Apache Airflow",
+    star: "schéma en étoile",
+    serving: "Exploitation",
+    recommendation: "Couche de recommandation",
+  },
+  rag: {
+    aria: "Trois approches comparées : Seq2Seq, FLAN-T5 affiné et RAG hybride. Scores obtenus : ROUGE-L 0,6696, ROUGE-1 0,6864, similarité sémantique 0,9449.",
+    approach: "Approche",
+    notes: ["avec attention", "affiné · LoRA", "FAISS + BM25"],
+    reported: "Évaluation obtenue",
+    scale: "scores sur une échelle de 0 à 1",
+    semantic: "Similarité sém.",
+  },
+  can: {
+    aria: "Tableau de tournoi schématique, carte indiquant plus de 8 000 matchs historiques utilisés par un Random Forest, et distribution Monte-Carlo illustrative",
+    bracket: "Tableau simulé",
+    champion: "vainqueur",
+    training: "Données d’entraînement",
+    matches: "matchs historiques",
+    steps: ["Feature engineering", "Random Forest", "Simulations Monte-Carlo"],
+    curve: "Probabilité de victoire sur les simulations",
+    illustrative: "forme illustrative",
+  },
+  attendify: {
+    aria: "Maquette de l’application : zone de capture avec un visage abstrait, résultat de reconnaissance et liste de présence anonymisée",
+    camera: "Caméra · direct",
+    recognition: "Reconnaissance",
+    match: "Correspondance · Étudiant 04",
+    attendance: "Présences",
+    session: "Séance · 08:30",
+    student: "Étudiant",
+    present: "Présent",
+    absent: "Absent",
+    saved: "Enregistré dans MySQL",
+  },
+  odoo: {
+    aria: "Parcours du cabinet, des patients aux rendez-vous, consultations et ordonnances, avec les médecins, dans un périmètre de contrôle d’accès",
+    access: "Contrôle d’accès · rôles utilisateurs",
+    flow: ["Patients", "Rendez-vous", "Consultations", "Ordonnances"],
+    doctors: "Médecins",
+    module: "Odoo 16 · module cabinet",
+    data: "PostgreSQL · Docker",
+  },
+};
+
+export const visualLabels: Record<Lang, typeof en> = { en, fr };
+export const fmt = (lang: Lang, n: number, digits = 4) =>
+  lang === "fr" ? n.toFixed(digits).replace(".", ",") : n.toFixed(digits);
