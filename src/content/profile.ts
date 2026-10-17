@@ -27,24 +27,26 @@ export const profileText: Localized<{
   metaDescription: string;
 }> = {
   en: {
-    title: "Final-Year Engineering Student · AI, Data & Digital Transformation",
-    shortTitle: "AI · Data · Digital Transformation",
-    tagline: "I build intelligent systems that transform complex data into actionable solutions.",
+    title: "Final-Year Engineering Student · Digital Transformation & Artificial Intelligence",
+    shortTitle: "Digital Transformation & AI",
+    tagline:
+      "I design intelligent digital solutions that automate processes, structure complex information, and solve real-world business and operational problems.",
     opportunity:
-      "Open to PFE internships and junior opportunities in AI, Data Engineering, LLM applications and Digital Transformation.",
+      "Open to PFE internships and junior opportunities in Digital Transformation, Artificial Intelligence, Process Automation and Intelligent Systems.",
     location: "Morocco",
     metaDescription:
-      "Portfolio of Aya Haiti, final-year engineering student in AI, Data and Digital Transformation. Projects in industrial AI, data engineering, LLM applications and machine learning.",
+      "Portfolio of Aya Haiti, Digital Transformation & AI engineering student. Process automation, intelligent systems and AI-powered digital solutions for industrial, business and operational problems.",
   },
   fr: {
-    title: "Élève ingénieure en dernière année · IA, Data & Transformation Digitale",
-    shortTitle: "IA · Data · Transformation Digitale",
-    tagline: "Je conçois des systèmes intelligents qui transforment des données complexes en solutions concrètes.",
+    title: "Élève ingénieure en dernière année · Transformation Digitale & Intelligence Artificielle",
+    shortTitle: "Transformation Digitale & IA",
+    tagline:
+      "Je conçois des solutions digitales intelligentes qui automatisent les processus, structurent l’information complexe et répondent à des problèmes métier et opérationnels concrets.",
     opportunity:
-      "À la recherche d’un PFE et ouverte aux opportunités junior en IA, Data Engineering, applications LLM et Transformation Digitale.",
+      "À la recherche d’un PFE et ouverte aux opportunités junior en Transformation Digitale, Intelligence Artificielle, automatisation des processus et systèmes intelligents.",
     location: "Maroc",
     metaDescription:
-      "Portfolio d’Aya Haiti, élève ingénieure en dernière année en IA, Data et Transformation Digitale. Projets en IA industrielle, data engineering, applications LLM et machine learning.",
+      "Portfolio d’Aya Haiti, élève ingénieure en Transformation Digitale & IA. Automatisation des processus, systèmes intelligents et solutions digitales fondées sur l’IA pour des problèmes industriels, métier et opérationnels.",
   },
 };
 
@@ -52,35 +54,35 @@ export const aboutText: Localized<{ lead: string; body: string[]; interests: str
   en: {
     lead: "I am a final-year engineering student in Digital Transformation & Artificial Intelligence at ENSA Al Hoceima.",
     body: [
-      "My work sits where AI meets data: automating document understanding, building data pipelines, and designing LLM applications that stay measurable and traceable.",
-      "I like taking a complex technical problem and turning it into a structured system that people can actually use, from an engineering team working with equipment data to a platform matching candidates and job offers.",
+      "My work focuses on digitalizing and automating processes using AI, data and software technologies. I enjoy analyzing complex workflows and transforming them into structured, efficient and measurable digital solutions.",
+      "From industrial document processing and engineering data standardization to intelligent platforms, ERP systems and LLM-powered applications, I use technology to solve real operational problems.",
     ],
     interests: [
+      "Digital Transformation",
       "Artificial Intelligence",
+      "Process Automation",
+      "Intelligent Systems",
+      "Generative AI & LLM Applications",
       "Data Engineering",
-      "LLM applications",
       "Machine Learning",
-      "Computer Vision",
-      "Automation",
-      "IoT",
-      "Software systems",
+      "Business Applications / ERP",
     ],
   },
   fr: {
     lead: "Je suis élève ingénieure en dernière année de Transformation Digitale et Intelligence Artificielle à l’ENSA Al Hoceima.",
     body: [
-      "Mon travail se situe à la rencontre de l’IA et de la donnée : automatiser la compréhension de documents, construire des pipelines de données et concevoir des applications LLM qui restent mesurables et traçables.",
-      "J’aime partir d’un problème technique complexe et en faire un système structuré, réellement utilisable, qu’il s’agisse d’une équipe d’ingénierie qui exploite des données d’équipements ou d’une plateforme qui rapproche candidats et offres d’emploi.",
+      "Mon travail consiste à digitaliser et automatiser des processus grâce à l’IA, à la donnée et au logiciel. J’aime analyser des workflows complexes et les transformer en solutions digitales structurées, efficaces et mesurables.",
+      "Du traitement de documents industriels et de la standardisation de données d’ingénierie aux plateformes intelligentes, aux ERP et aux applications fondées sur les LLM, j’utilise la technologie pour résoudre de vrais problèmes opérationnels.",
     ],
     interests: [
+      "Transformation Digitale",
       "Intelligence artificielle",
+      "Automatisation des processus",
+      "Systèmes intelligents",
+      "IA générative & applications LLM",
       "Data Engineering",
-      "Applications LLM",
       "Machine Learning",
-      "Vision par ordinateur",
-      "Automatisation",
-      "IoT",
-      "Systèmes logiciels",
+      "Applications métier / ERP",
     ],
   },
 };

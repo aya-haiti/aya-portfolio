@@ -13,11 +13,12 @@ export function Skills({ lang }: { lang: Lang }) {
             <h3 className="font-sans text-[0.95rem] font-bold text-ink">{g.title[lang]}</h3>
             <ul className="mt-3 flex flex-wrap gap-x-1 gap-y-1.5 text-[0.98rem] text-muted">
               {g.items.map((s, j) => {
-                const name = typeof s === "string" ? s : s.name;
+                const name = typeof s === "string" ? s : typeof s.name === "string" ? s.name : s.name[lang];
+                const note = typeof s === "string" ? undefined : s.note?.[lang];
                 return (
                   <li key={name}>
                     {name}
-                    {typeof s !== "string" && <span className="text-[0.85rem] text-steel"> ({s.note[lang]})</span>}
+                    {note && <span className="text-[0.85rem] text-steel"> ({note})</span>}
                     {j < g.items.length - 1 && <span className="ml-1 text-rose" aria-hidden>/</span>}
                   </li>
                 );

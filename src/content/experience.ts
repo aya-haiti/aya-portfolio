@@ -30,9 +30,9 @@ export const experiences: Experience[] = [
         period: "Jul 2026 – Sep 2026",
         location: "Casablanca · Hybrid",
         summary:
-          "Intelligent extraction of technical attributes from industrial documents, with cleaning, standardization, CFIHOS mapping and structured exports for BIM and Digital Twin use cases.",
+          "Digitalized an industrial document-processing workflow by developing an AI-powered pipeline for extracting, cleaning, standardizing and structuring engineering attributes from heterogeneous technical documents, mapped to CFIHOS for interoperability with BIM and Digital Twin use cases.",
         highlights: [
-          "Built a document processing pipeline for industrial PDF and Excel files.",
+          "Built the document-processing pipeline that turns unstructured industrial PDF and Excel files into structured engineering information.",
           "Implemented text-layer detection with an OCR / Vision fallback (Gemini Vision).",
           "Cleaned, standardized and deduplicated the extracted attributes.",
           "Mapped attributes to CFIHOS using exact, fuzzy and semantic matching with LLM validation.",
@@ -48,9 +48,9 @@ export const experiences: Experience[] = [
         period: "Juil. 2026 – Sept. 2026",
         location: "Casablanca · Hybride",
         summary:
-          "Extraction intelligente d’attributs techniques à partir de documents industriels, avec nettoyage, standardisation, mapping CFIHOS et exports structurés pour des usages BIM et jumeau numérique.",
+          "Digitalisation d’un workflow industriel de traitement documentaire : développement d’un pipeline fondé sur l’IA pour extraire, nettoyer, standardiser et structurer les attributs d’ingénierie de documents techniques hétérogènes, alignés sur CFIHOS pour l’interopérabilité avec les usages BIM et jumeau numérique.",
         highlights: [
-          "Développement d’un pipeline de traitement de documents industriels PDF et Excel.",
+          "Développement du pipeline qui transforme des documents industriels PDF et Excel non structurés en informations d’ingénierie structurées.",
           "Détection de la couche texte, avec repli sur l’OCR / Vision (Gemini Vision).",
           "Nettoyage, standardisation et dédoublonnage des attributs extraits.",
           "Mapping des attributs vers CFIHOS : correspondance exacte, approximative et sémantique, avec validation par LLM.",

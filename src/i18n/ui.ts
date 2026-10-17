@@ -20,12 +20,12 @@ const en = {
   cv: { download: "Download CV", short: "CV", file: "Download CV (PDF)", resume: "Résumé" },
   hero: { viewProjects: "View Projects", contact: "Contact Me", photoAlt: "Portrait of Aya Haiti" },
   sections: {
-    about: { label: "About", title: "Structured systems from complex data.", interests: "Areas of interest" },
+    about: { label: "About", title: "Turning complex processes into intelligent digital solutions.", interests: "Areas of interest" },
     experience: { label: "Experience", title: "Professional experience", caseStudy: "Read the project case study" },
     work: {
       label: "Selected Work",
-      title: "Six projects, from industrial AI to ERP.",
-      intro: "Each project has a detail page with the context, my contribution, the approach and what I learned.",
+      title: "Real processes, digitalized with AI, data and software.",
+      intro: "Each project starts from a concrete problem. The detail pages show the process, the digital solution, the technologies and the result.",
     },
     repositories: { label: "Other Repositories", title: "Other repositories" },
     skills: { label: "Skills", title: "Tools I work with", languages: "Languages" },
@@ -34,7 +34,7 @@ const en = {
     contact: {
       label: "Contact",
       title: "Let’s connect about PFE and junior opportunities.",
-      text: "I’m currently open to PFE internships and junior opportunities in AI, Data Engineering, LLM applications and Digital Transformation.",
+      text: "Interested in building intelligent digital solutions that connect business needs with AI, data and software. I’m open to PFE internships and junior opportunities in Digital Transformation, Artificial Intelligence and Process Automation.",
       email: "Email",
       copy: "Copy",
       copied: "Copied",
@@ -96,12 +96,12 @@ const fr: UI = {
   cv: { download: "Télécharger le CV", short: "CV", file: "Télécharger le CV (PDF)", resume: "CV" },
   hero: { viewProjects: "Voir les projets", contact: "Me contacter", photoAlt: "Portrait d’Aya Haiti" },
   sections: {
-    about: { label: "À propos", title: "Des systèmes structurés à partir de données complexes.", interests: "Centres d’intérêt" },
+    about: { label: "À propos", title: "Transformer des processus complexes en solutions digitales intelligentes.", interests: "Centres d’intérêt" },
     experience: { label: "Expérience", title: "Expérience professionnelle", caseStudy: "Lire l’étude de cas du projet" },
     work: {
       label: "Projets phares",
-      title: "Six projets, de l’IA industrielle à l’ERP.",
-      intro: "Chaque projet a sa page détaillée : contexte, ma contribution, la démarche et ce que j’en ai appris.",
+      title: "Des processus réels, digitalisés grâce à l’IA, la donnée et le logiciel.",
+      intro: "Chaque projet part d’un problème concret. Les pages détaillées présentent le processus, la solution digitale, les technologies et le résultat.",
     },
     repositories: { label: "Autres dépôts", title: "Autres dépôts" },
     skills: { label: "Compétences", title: "Mes outils de travail", languages: "Langues" },
@@ -110,7 +110,7 @@ const fr: UI = {
     contact: {
       label: "Contact",
       title: "Échangeons autour d’opportunités PFE et junior.",
-      text: "Je suis actuellement à la recherche d’un PFE et ouverte aux opportunités junior en IA, Data Engineering, applications LLM et Transformation Digitale.",
+      text: "Je souhaite construire des solutions digitales intelligentes qui relient les besoins métier à l’IA, à la donnée et au logiciel. Je suis à la recherche d’un PFE et ouverte aux opportunités junior en Transformation Digitale, Intelligence Artificielle et automatisation des processus.",
       email: "E-mail",
       copy: "Copier",
       copied: "Copié",

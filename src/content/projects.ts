@@ -49,10 +49,10 @@ export const projects: Project[] = [
     kind: "internship",
     text: {
       en: {
-        title: "Intelligent Attribute Extraction & CFIHOS Mapping",
+        title: "Industrial Document Digitalization & CFIHOS Mapping",
         summary:
-          "AI-powered pipeline that extracts technical attributes from industrial PDF and Excel documents, cleans and standardizes them, maps them to CFIHOS and exports structured data for BIM and Digital Twin use cases.",
-        categories: ["AI", "Data Engineering", "LLM", "Digital Transformation"],
+          "Engineering data was locked in heterogeneous PDF and Excel documents. I digitalized this workflow with an AI-powered pipeline that extracts, cleans, standardizes and structures technical attributes, then maps them to CFIHOS, producing interoperable data for BIM and Digital Twin use cases.",
+        categories: ["Digital Transformation", "Industrial AI", "Process Automation", "LLM"],
         context: "Internship at JESA · PIM Department",
         visualCaption: "Extraction pipeline, from documents to CFIHOS-mapped exports",
         overview:
@@ -74,7 +74,7 @@ export const projects: Project[] = [
           "LangGraph orchestrates the steps and LangSmith traces each run for debugging and quality control.",
           "Every value keeps a reference to its source document for traceability.",
         ],
-        pipeline: ["Documents", "Extraction", "Cleaning", "Standardization", "CFIHOS mapping", "Export"],
+        pipeline: ["Unstructured documents", "Intelligent extraction", "Cleaning", "Standardization", "Structured engineering data", "CFIHOS mapping", "BIM / Digital Twin"],
         results: [
           "An end-to-end pipeline from raw industrial documents to CFIHOS-mapped, structured data.",
           "Exports to Excel, JSON and a database, ready for BIM and Digital Twin workflows.",
@@ -88,10 +88,10 @@ export const projects: Project[] = [
         ],
       },
       fr: {
-        title: "Extraction intelligente d’attributs & mapping CFIHOS",
+        title: "Digitalisation documentaire industrielle & mapping CFIHOS",
         summary:
-          "Pipeline d’IA qui extrait les attributs techniques de documents industriels PDF et Excel, les nettoie et les standardise, les rattache au référentiel CFIHOS et produit des données structurées pour des usages BIM et jumeau numérique.",
-        categories: ["IA", "Data Engineering", "LLM", "Transformation Digitale"],
+          "Les données d’ingénierie étaient enfermées dans des documents PDF et Excel hétérogènes. J’ai digitalisé ce workflow avec un pipeline fondé sur l’IA qui extrait, nettoie, standardise et structure les attributs techniques, puis les aligne sur CFIHOS, pour produire des données interopérables au service du BIM et du jumeau numérique.",
+        categories: ["Transformation Digitale", "IA industrielle", "Automatisation des processus", "LLM"],
         context: "Stage chez JESA · Département PIM",
         visualCaption: "Pipeline d’extraction, des documents aux exports alignés sur CFIHOS",
         overview:
@@ -113,7 +113,7 @@ export const projects: Project[] = [
           "LangGraph orchestre les étapes et LangSmith trace chaque exécution pour le débogage et le contrôle qualité.",
           "Chaque valeur conserve un lien vers son document source, pour la traçabilité.",
         ],
-        pipeline: ["Documents", "Extraction", "Nettoyage", "Standardisation", "Mapping CFIHOS", "Export"],
+        pipeline: ["Documents non structurés", "Extraction intelligente", "Nettoyage", "Standardisation", "Données d’ingénierie structurées", "Mapping CFIHOS", "BIM / jumeau numérique"],
         results: [
           "Un pipeline de bout en bout, du document industriel brut aux données structurées alignées sur CFIHOS.",
           "Des exports Excel, JSON et base de données, prêts pour les workflows BIM et jumeau numérique.",
@@ -129,8 +129,129 @@ export const projects: Project[] = [
   },
   // ───────────────────────────── 02
   {
-    slug: "job-intelligent-data-pipeline",
+    slug: "odoo-medical-management",
     number: "02",
+    year: "2024",
+    stack: ["Odoo 16", "Python", "XML", "PostgreSQL", "Docker"],
+    visual: "odoo",
+    github: "https://github.com/aya-haiti/odoo-medical-management",
+    kind: "collaborative",
+    team: ["Aya Haiti", "Mohammed Oulhadej"],
+    text: {
+      en: {
+        title: "Odoo Medical Management",
+        summary:
+          "A medical clinic’s daily workflow was spread across paper and spreadsheets. This Odoo 16 module digitalizes it end to end, from patients and appointments to consultations and prescriptions, with doctors and role-based access control.",
+        categories: ["Digital Transformation", "ERP", "Business Process"],
+        context: "Academic project",
+        visualCaption: "Clinic workflow: patients → appointments → consultations → prescriptions",
+        overview: "A custom Odoo 16 module that digitalizes the daily workflow of a medical clinic, turning a paper-based process into a structured ERP workflow, deployed with Docker.",
+        problem: "Clinic records spread across paper and spreadsheets make scheduling and patient follow-up hard.",
+        approach: [
+          "Business models in Python for patients, doctors, appointments, consultations and prescriptions.",
+          "Views and menus defined in XML.",
+          "Role-based access control.",
+          "PostgreSQL database, deployed with Docker.",
+        ],
+        pipeline: ["Patients", "Appointments", "Consultations", "Prescriptions"],
+        results: ["A working clinic management module inside Odoo 16: one digital workflow from the first appointment to the prescription."],
+        lessons: ["ERP customization is mostly about modeling the business process correctly."],
+      },
+      fr: {
+        title: "Gestion médicale sous Odoo",
+        summary:
+          "Le fonctionnement quotidien d’un cabinet médical reposait sur le papier et des tableurs. Ce module Odoo 16 le digitalise de bout en bout, des patients et rendez-vous aux consultations et ordonnances, avec médecins et contrôle d’accès par rôle.",
+        categories: ["Transformation Digitale", "ERP", "Processus métier"],
+        context: "Projet académique",
+        visualCaption: "Parcours du cabinet : patients → rendez-vous → consultations → ordonnances",
+        overview: "Un module Odoo 16 sur mesure qui numérise le fonctionnement quotidien d’un cabinet médical, déployé avec Docker.",
+        problem: "Des dossiers répartis entre papier et tableurs compliquent la planification et le suivi des patients.",
+        approach: [
+          "Modèles métier en Python pour les patients, médecins, rendez-vous, consultations et ordonnances.",
+          "Vues et menus définis en XML.",
+          "Contrôle d’accès par rôle.",
+          "Base PostgreSQL, déploiement avec Docker.",
+        ],
+        pipeline: ["Patients", "Rendez-vous", "Consultations", "Ordonnances"],
+        results: ["Un module de gestion de cabinet fonctionnel dans Odoo 16 : un seul workflow digital, du premier rendez-vous à l’ordonnance."],
+        lessons: ["Personnaliser un ERP, c’est avant tout bien modéliser le processus métier."],
+      },
+    },
+  },
+  // ───────────────────────────── 03
+  {
+    slug: "software-engineering-rag-chatbot",
+    number: "03",
+    year: "2025",
+    stack: ["Python", "PyTorch", "TensorFlow", "FLAN-T5", "LoRA", "FAISS", "BM25", "Hugging Face", "Gradio"],
+    visual: "rag",
+    github: "https://github.com/aya-haiti/software-engineering-rag-chatbot",
+    kind: "collaborative",
+    team: ["Aya Haiti", "Hasnae Elballaoui", "Salma Nechda", "Rim Mazgout"],
+    supervisor: "Pr. Mohammed Cherradi",
+    metrics: [
+      { label: { en: "ROUGE-L", fr: "ROUGE-L" }, value: "0.6696" },
+      { label: { en: "ROUGE-1", fr: "ROUGE-1" }, value: "0.6864" },
+      { label: { en: "Semantic similarity", fr: "Similarité sémantique" }, value: "0.9449" },
+    ],
+    // TODO (internal): confirm which approach these scores belong to; add your individual contribution.
+    text: {
+      en: {
+        title: "Software Engineering RAG Chatbot",
+        summary:
+          "Finding reliable answers in specialized software engineering knowledge is time-consuming. This chatbot gives intelligent access to that knowledge, comparing a Seq2Seq model, a fine-tuned FLAN-T5 and a hybrid RAG system (FAISS + BM25) that grounds answers in retrieved documents.",
+        categories: ["Generative AI", "Intelligent Systems", "NLP"],
+        context: "Academic project",
+        visualCaption: "Three approaches compared, with the reported evaluation scores",
+        overview:
+          "A comparative study of three ways to build a chatbot that answers software engineering questions, with a bilingual French / English interface.",
+        problem:
+          "Generative models can produce fluent but wrong answers. The project measures how much grounding answers in retrieved documents improves quality compared with purely generative approaches.",
+        approach: [
+          "Baseline: Seq2Seq model with attention.",
+          "FLAN-T5 fine-tuned with LoRA.",
+          "Hybrid RAG: dense retrieval with FAISS combined with lexical retrieval with BM25, then generation with FLAN-T5.",
+          "Evaluation with ROUGE and semantic similarity; Gradio interface in French and English.",
+        ],
+        pipeline: ["Question", "Hybrid retrieval (FAISS + BM25)", "Context", "FLAN-T5 generation", "Answer"],
+        results: ["Retrieval grounding reduced hallucinations compared with purely generative answers."],
+        lessons: [
+          "Retrieval is an effective lever against hallucinations.",
+          "Combining dense and lexical retrieval covers both meaning and exact technical terms.",
+          "Comparing approaches on the same metrics makes trade-offs clear.",
+        ],
+      },
+      fr: {
+        title: "Chatbot RAG en génie logiciel",
+        summary:
+          "Trouver une réponse fiable dans un savoir spécialisé en génie logiciel prend du temps. Ce chatbot donne un accès intelligent à ce savoir, en comparant un modèle Seq2Seq, un FLAN-T5 affiné et un RAG hybride (FAISS + BM25) qui ancre les réponses dans des documents récupérés.",
+        categories: ["IA générative", "Systèmes intelligents", "NLP"],
+        context: "Projet académique",
+        visualCaption: "Trois approches comparées et les scores d’évaluation obtenus",
+        overview:
+          "Une étude comparative de trois manières de construire un chatbot capable de répondre à des questions de génie logiciel, avec une interface bilingue français / anglais.",
+        problem:
+          "Les modèles génératifs peuvent produire des réponses fluides mais fausses. Le projet mesure ce qu’apporte l’ancrage des réponses dans des documents récupérés, par rapport à des approches purement génératives.",
+        approach: [
+          "Référence : modèle Seq2Seq avec attention.",
+          "FLAN-T5 affiné avec LoRA.",
+          "RAG hybride : recherche dense avec FAISS combinée à une recherche lexicale avec BM25, puis génération avec FLAN-T5.",
+          "Évaluation par ROUGE et similarité sémantique ; interface Gradio en français et en anglais.",
+        ],
+        pipeline: ["Question", "Recherche hybride (FAISS + BM25)", "Contexte", "Génération FLAN-T5", "Réponse"],
+        results: ["L’ancrage par la recherche documentaire a réduit les hallucinations par rapport aux réponses purement génératives."],
+        lessons: [
+          "La recherche documentaire est un levier efficace contre les hallucinations.",
+          "Combiner recherche dense et lexicale couvre à la fois le sens et les termes techniques exacts.",
+          "Comparer les approches sur les mêmes métriques rend les compromis lisibles.",
+        ],
+      },
+    },
+  },
+  // ───────────────────────────── 04
+  {
+    slug: "job-intelligent-data-pipeline",
+    number: "04",
     year: "2025",
     stack: ["Python", "Apache Airflow", "MinIO", "PostgreSQL", "Docker", "Power BI"],
     visual: "dataPipeline",
@@ -141,8 +262,8 @@ export const projects: Project[] = [
       en: {
         title: "Job Intelligent Data Pipeline",
         summary:
-          "Multi-source data ingestion pipeline for an intelligent job recommendation platform, orchestrated with Airflow and built on MinIO, PostgreSQL, Docker and Power BI.",
-        categories: ["Data Engineering", "ETL", "Analytics"],
+          "Collecting job offers from several platforms by hand is slow and inconsistent. This pipeline automates collection, cleaning and standardization from four sources and serves a single structured dataset to analytics and a recommendation layer, orchestrated with Airflow on MinIO, PostgreSQL and Docker.",
+        categories: ["Process Automation", "Data Engineering", "Intelligent Systems"],
         context: "Academic project",
         visualCaption: "From four job sources to a layered data lake, a warehouse and analytics",
         overview:
@@ -175,8 +296,8 @@ export const projects: Project[] = [
       fr: {
         title: "Pipeline de données Job Intelligent",
         summary:
-          "Pipeline d’ingestion multi-sources pour une plateforme intelligente de recommandation d’offres d’emploi, orchestré avec Airflow et construit sur MinIO, PostgreSQL, Docker et Power BI.",
-        categories: ["Data Engineering", "ETL", "Analytique"],
+          "Collecter à la main des offres d’emploi sur plusieurs plateformes est lent et peu cohérent. Ce pipeline automatise la collecte, le nettoyage et la standardisation depuis quatre sources et fournit un jeu de données structuré unique à l’analyse et à une couche de recommandation, orchestré avec Airflow sur MinIO, PostgreSQL et Docker.",
+        categories: ["Automatisation des processus", "Data Engineering", "Systèmes intelligents"],
         context: "Projet académique",
         visualCaption: "De quatre sources d’offres à un data lake en couches, un entrepôt et des analyses",
         overview:
@@ -208,80 +329,59 @@ export const projects: Project[] = [
       },
     },
   },
-  // ───────────────────────────── 03
+  // ───────────────────────────── 05
   {
-    slug: "software-engineering-rag-chatbot",
-    number: "03",
-    year: "2025",
-    stack: ["Python", "PyTorch", "TensorFlow", "FLAN-T5", "LoRA", "FAISS", "BM25", "Hugging Face", "Gradio"],
-    visual: "rag",
-    github: "https://github.com/aya-haiti/software-engineering-rag-chatbot",
+    slug: "attendify-face-recognition",
+    number: "05",
+    year: "2024",
+    stack: ["Python", "OpenCV", "Dlib", "Haar Cascade", "MySQL", "Tkinter"],
+    visual: "attendify",
+    github: "https://github.com/aya-haiti/attendify-face-recognition",
     kind: "collaborative",
-    team: ["Aya Haiti", "Hasnae Elballaoui", "Salma Nechda", "Rim Mazgout"],
-    supervisor: "Pr. Mohammed Cherradi",
-    metrics: [
-      { label: { en: "ROUGE-L", fr: "ROUGE-L" }, value: "0.6696" },
-      { label: { en: "ROUGE-1", fr: "ROUGE-1" }, value: "0.6864" },
-      { label: { en: "Semantic similarity", fr: "Similarité sémantique" }, value: "0.9449" },
-    ],
-    // TODO (internal): confirm which approach these scores belong to; add your individual contribution.
+    team: ["Aya Haiti", "Zaynab Ait Addi", "Rim Mazgout", "Hasnae Elballaoui"],
     text: {
       en: {
-        title: "Software Engineering RAG Chatbot",
-        summary:
-          "Question-answering chatbot for software engineering that compares a Seq2Seq model, a fine-tuned FLAN-T5 and a hybrid RAG system using FAISS and BM25.",
-        categories: ["AI", "LLMs", "NLP"],
+        title: "Attendify, Face Recognition Attendance",
+        summary: "Manual roll calls waste class time and are error-prone. Attendify automates this process with computer vision: faces are detected and recognized from a camera feed, and attendance is recorded automatically in a database.",
+        categories: ["Process Automation", "Computer Vision", "AI"],
         context: "Academic project",
-        visualCaption: "Three approaches compared, with the reported evaluation scores",
+        visualCaption: "Recognition interface and attendance dashboard (no real faces shown)",
         overview:
-          "A comparative study of three ways to build a chatbot that answers software engineering questions, with a bilingual French / English interface.",
-        problem:
-          "Generative models can produce fluent but wrong answers. The project measures how much grounding answers in retrieved documents improves quality compared with purely generative approaches.",
+          "Attendify automates attendance: faces are detected in the camera feed, recognized, and presence is recorded in a database through a desktop interface.",
+        problem: "Manual roll calls take time and are easy to get wrong.",
         approach: [
-          "Baseline: Seq2Seq model with attention.",
-          "FLAN-T5 fine-tuned with LoRA.",
-          "Hybrid RAG: dense retrieval with FAISS combined with lexical retrieval with BM25, then generation with FLAN-T5.",
-          "Evaluation with ROUGE and semantic similarity; Gradio interface in French and English.",
+          "Face detection with a Haar Cascade (OpenCV).",
+          "Face recognition with Dlib.",
+          "Attendance stored in MySQL and displayed in a Tkinter interface.",
         ],
-        pipeline: ["Question", "Hybrid retrieval (FAISS + BM25)", "Context", "FLAN-T5 generation", "Answer"],
-        results: ["Retrieval grounding reduced hallucinations compared with purely generative answers."],
-        lessons: [
-          "Retrieval is an effective lever against hallucinations.",
-          "Combining dense and lexical retrieval covers both meaning and exact technical terms.",
-          "Comparing approaches on the same metrics makes trade-offs clear.",
-        ],
+        pipeline: ["Camera", "Detection", "Recognition", "Attendance log"],
+        results: ["Automatic attendance records without manual entry."],
+        lessons: ["Biometric data needs careful handling; no real faces or personal data are shown on this site."],
       },
       fr: {
-        title: "Chatbot RAG en génie logiciel",
-        summary:
-          "Chatbot de questions-réponses en génie logiciel qui compare un modèle Seq2Seq, un FLAN-T5 affiné et un système RAG hybride reposant sur FAISS et BM25.",
-        categories: ["IA", "LLM", "NLP"],
+        title: "Attendify, présence par reconnaissance faciale",
+        summary: "L’appel manuel fait perdre du temps et génère des erreurs. Attendify automatise ce processus par la vision par ordinateur : les visages sont détectés et reconnus à partir d’une caméra et la présence est enregistrée automatiquement dans une base de données.",
+        categories: ["Automatisation des processus", "Vision par ordinateur", "IA"],
         context: "Projet académique",
-        visualCaption: "Trois approches comparées et les scores d’évaluation obtenus",
+        visualCaption: "Interface de reconnaissance et tableau des présences (aucun vrai visage affiché)",
         overview:
-          "Une étude comparative de trois manières de construire un chatbot capable de répondre à des questions de génie logiciel, avec une interface bilingue français / anglais.",
-        problem:
-          "Les modèles génératifs peuvent produire des réponses fluides mais fausses. Le projet mesure ce qu’apporte l’ancrage des réponses dans des documents récupérés, par rapport à des approches purement génératives.",
+          "Attendify automatise l’appel : les visages sont détectés dans le flux vidéo, reconnus, et la présence est enregistrée dans une base de données via une interface desktop.",
+        problem: "L’appel manuel prend du temps et laisse place aux erreurs.",
         approach: [
-          "Référence : modèle Seq2Seq avec attention.",
-          "FLAN-T5 affiné avec LoRA.",
-          "RAG hybride : recherche dense avec FAISS combinée à une recherche lexicale avec BM25, puis génération avec FLAN-T5.",
-          "Évaluation par ROUGE et similarité sémantique ; interface Gradio en français et en anglais.",
+          "Détection des visages avec une cascade de Haar (OpenCV).",
+          "Reconnaissance faciale avec Dlib.",
+          "Présences stockées dans MySQL et affichées dans une interface Tkinter.",
         ],
-        pipeline: ["Question", "Recherche hybride (FAISS + BM25)", "Contexte", "Génération FLAN-T5", "Réponse"],
-        results: ["L’ancrage par la recherche documentaire a réduit les hallucinations par rapport aux réponses purement génératives."],
-        lessons: [
-          "La recherche documentaire est un levier efficace contre les hallucinations.",
-          "Combiner recherche dense et lexicale couvre à la fois le sens et les termes techniques exacts.",
-          "Comparer les approches sur les mêmes métriques rend les compromis lisibles.",
-        ],
+        pipeline: ["Caméra", "Détection", "Reconnaissance", "Registre de présence"],
+        results: ["Des présences enregistrées automatiquement, sans saisie manuelle."],
+        lessons: ["Les données biométriques demandent une grande prudence ; aucun vrai visage ni donnée personnelle n’est affiché sur ce site."],
       },
     },
   },
-  // ───────────────────────────── 04
+  // ───────────────────────────── 06
   {
     slug: "can-2025-prediction",
-    number: "04",
+    number: "06",
     year: "2025",
     stack: ["Python", "Pandas", "NumPy", "scikit-learn", "Random Forest", "Matplotlib"],
     visual: "can",
@@ -294,7 +394,7 @@ export const projects: Project[] = [
         title: "CAN 2025 Prediction",
         summary:
           "Machine learning pipeline that predicts the Africa Cup of Nations 2025 winner from historical football data and Monte Carlo simulation of the tournament.",
-        categories: ["Machine Learning", "Analytics"],
+        categories: ["Machine Learning", "Decision Support"],
         context: "Academic project",
         visualCaption: "Match model feeding a simulated tournament",
         overview:
@@ -315,7 +415,7 @@ export const projects: Project[] = [
         title: "Prédiction CAN 2025",
         summary:
           "Pipeline de machine learning qui prédit le vainqueur de la CAN 2025 à partir de données historiques de football et d’une simulation Monte-Carlo du tournoi.",
-        categories: ["Machine Learning", "Analytique"],
+        categories: ["Machine Learning", "Aide à la décision"],
         context: "Projet académique",
         visualCaption: "Un modèle de match qui alimente un tournoi simulé",
         overview:
@@ -331,106 +431,6 @@ export const projects: Project[] = [
         pipeline: ["Données historiques", "Features", "Random Forest", "Monte-Carlo", "Probabilités"],
         results: ["Des probabilités de victoire par équipe, issues des tournois simulés."],
         lessons: ["La simulation transforme des probabilités match par match en une lecture à l’échelle du tournoi."],
-      },
-    },
-  },
-  // ───────────────────────────── 05
-  {
-    slug: "attendify-face-recognition",
-    number: "05",
-    year: "2024",
-    stack: ["Python", "OpenCV", "Dlib", "Haar Cascade", "MySQL", "Tkinter"],
-    visual: "attendify",
-    github: "https://github.com/aya-haiti/attendify-face-recognition",
-    kind: "collaborative",
-    team: ["Aya Haiti", "Zaynab Ait Addi", "Rim Mazgout", "Hasnae Elballaoui"],
-    text: {
-      en: {
-        title: "Attendify, Face Recognition Attendance",
-        summary: "Attendance system that recognizes faces from a camera feed and records presence automatically.",
-        categories: ["Computer Vision", "AI"],
-        context: "Academic project",
-        visualCaption: "Recognition interface and attendance dashboard (no real faces shown)",
-        overview:
-          "Attendify automates attendance: faces are detected in the camera feed, recognized, and presence is recorded in a database through a desktop interface.",
-        problem: "Manual roll calls take time and are easy to get wrong.",
-        approach: [
-          "Face detection with a Haar Cascade (OpenCV).",
-          "Face recognition with Dlib.",
-          "Attendance stored in MySQL and displayed in a Tkinter interface.",
-        ],
-        pipeline: ["Camera", "Detection", "Recognition", "Attendance log"],
-        results: ["Automatic attendance records without manual entry."],
-        lessons: ["Biometric data needs careful handling; no real faces or personal data are shown on this site."],
-      },
-      fr: {
-        title: "Attendify, présence par reconnaissance faciale",
-        summary: "Système de gestion des présences qui reconnaît les visages à partir d’une caméra et enregistre la présence automatiquement.",
-        categories: ["Vision par ordinateur", "IA"],
-        context: "Projet académique",
-        visualCaption: "Interface de reconnaissance et tableau des présences (aucun vrai visage affiché)",
-        overview:
-          "Attendify automatise l’appel : les visages sont détectés dans le flux vidéo, reconnus, et la présence est enregistrée dans une base de données via une interface desktop.",
-        problem: "L’appel manuel prend du temps et laisse place aux erreurs.",
-        approach: [
-          "Détection des visages avec une cascade de Haar (OpenCV).",
-          "Reconnaissance faciale avec Dlib.",
-          "Présences stockées dans MySQL et affichées dans une interface Tkinter.",
-        ],
-        pipeline: ["Caméra", "Détection", "Reconnaissance", "Registre de présence"],
-        results: ["Des présences enregistrées automatiquement, sans saisie manuelle."],
-        lessons: ["Les données biométriques demandent une grande prudence ; aucun vrai visage ni donnée personnelle n’est affiché sur ce site."],
-      },
-    },
-  },
-  // ───────────────────────────── 06
-  {
-    slug: "odoo-medical-management",
-    number: "06",
-    year: "2024",
-    stack: ["Odoo 16", "Python", "XML", "PostgreSQL", "Docker"],
-    visual: "odoo",
-    github: "https://github.com/aya-haiti/odoo-medical-management",
-    kind: "collaborative",
-    team: ["Aya Haiti", "Mohammed Oulhadej"],
-    text: {
-      en: {
-        title: "Odoo Medical Management",
-        summary:
-          "Odoo 16 module for running a medical clinic: patients, appointments, consultations and prescriptions, with doctors and role-based access control.",
-        categories: ["Digital Transformation", "ERP", "Software Engineering"],
-        context: "Academic project",
-        visualCaption: "Clinic workflow: patients → appointments → consultations → prescriptions",
-        overview: "A custom Odoo 16 module that digitizes the daily workflow of a medical clinic, deployed with Docker.",
-        problem: "Clinic records spread across paper and spreadsheets make scheduling and patient follow-up hard.",
-        approach: [
-          "Business models in Python for patients, doctors, appointments, consultations and prescriptions.",
-          "Views and menus defined in XML.",
-          "Role-based access control.",
-          "PostgreSQL database, deployed with Docker.",
-        ],
-        pipeline: ["Patients", "Appointments", "Consultations", "Prescriptions"],
-        results: ["A working clinic management module inside Odoo 16."],
-        lessons: ["ERP customization is mostly about modeling the business process correctly."],
-      },
-      fr: {
-        title: "Gestion médicale sous Odoo",
-        summary:
-          "Module Odoo 16 de gestion d’un cabinet médical : patients, rendez-vous, consultations et ordonnances, avec médecins et contrôle d’accès par rôle.",
-        categories: ["Transformation Digitale", "ERP", "Génie logiciel"],
-        context: "Projet académique",
-        visualCaption: "Parcours du cabinet : patients → rendez-vous → consultations → ordonnances",
-        overview: "Un module Odoo 16 sur mesure qui numérise le fonctionnement quotidien d’un cabinet médical, déployé avec Docker.",
-        problem: "Des dossiers répartis entre papier et tableurs compliquent la planification et le suivi des patients.",
-        approach: [
-          "Modèles métier en Python pour les patients, médecins, rendez-vous, consultations et ordonnances.",
-          "Vues et menus définis en XML.",
-          "Contrôle d’accès par rôle.",
-          "Base PostgreSQL, déploiement avec Docker.",
-        ],
-        pipeline: ["Patients", "Rendez-vous", "Consultations", "Ordonnances"],
-        results: ["Un module de gestion de cabinet fonctionnel dans Odoo 16."],
-        lessons: ["Personnaliser un ERP, c’est avant tout bien modéliser le processus métier."],
       },
     },
   },

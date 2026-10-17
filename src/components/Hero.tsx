@@ -23,10 +23,10 @@ export function Hero({ lang, cvHref }: { lang: Lang; cvHref?: string }) {
           <h1 className="animate-enter text-[3.5rem] font-normal leading-[0.95] tracking-[-0.03em] sm:text-[5rem] lg:text-[6.2rem]">
             Aya <em className="font-normal italic text-plum">Haiti</em>
           </h1>
-          <p className="mt-6 max-w-[40ch] animate-enter text-[1.05rem] font-semibold leading-snug text-ink [animation-delay:80ms] md:text-[1.2rem]">
+          <p className="mt-6 max-w-[46ch] animate-enter text-[1.05rem] font-semibold leading-snug text-ink [animation-delay:80ms] md:text-[1.2rem]">
             {p.title}
           </p>
-          <p className="mt-5 max-w-[30ch] animate-enter font-display text-[1.45rem] leading-[1.35] text-ink [animation-delay:140ms] md:text-[1.75rem]">
+          <p className="mt-5 max-w-[38ch] animate-enter font-display text-[1.3rem] leading-[1.4] text-ink [animation-delay:140ms] md:text-[1.5rem]">
             {p.tagline}
           </p>
           <p className="mt-5 flex max-w-[56ch] animate-enter gap-3 text-[0.98rem] text-muted [animation-delay:200ms]">
