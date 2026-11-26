@@ -5,6 +5,7 @@ import { repositories } from "@/content/repositories";
 import { Section } from "./ui/Section";
 import { StackList } from "./ui/Tags";
 import { GithubIcon } from "./icons";
+import { ProjectLinks } from "./ui/ProjectLinks";
 
 export function OtherRepositories({ lang }: { lang: Lang }) {
   const t = ui[lang];
@@ -48,6 +49,11 @@ export function OtherRepositories({ lang }: { lang: Lang }) {
                   />
                 </span>
               </a>
+              {r.links?.length ? (
+                <div className="-mt-3 flex flex-wrap gap-2.5 pb-7 sm:pl-[calc(3rem+2rem)] lg:pl-[calc(3.5rem+2rem)]">
+                  <ProjectLinks links={r.links} lang={lang} size="sm" />
+                </div>
+              ) : null}
             </li>
           );
         })}

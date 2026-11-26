@@ -3,6 +3,7 @@ import type { Lang } from "@/i18n/config";
 import type { VisualKey } from "@/content/projects";
 import { AttendifyVisual } from "./AttendifyVisual";
 import { CanVisual } from "./CanVisual";
+import { LogitrackVisual } from "./LogitrackVisual";
 import { DataPipelineVisual } from "./DataPipelineVisual";
 import { ExtractionVisual } from "./ExtractionVisual";
 import { OdooVisual } from "./OdooVisual";
@@ -16,6 +17,7 @@ const map: Record<VisualKey, ComponentType<{ lang: Lang }>> = {
   can: CanVisual,
   attendify: AttendifyVisual,
   odoo: OdooVisual,
+  logitrack: LogitrackVisual,
 };
 
 export function ProjectVisual({

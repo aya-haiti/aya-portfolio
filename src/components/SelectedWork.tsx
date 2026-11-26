@@ -7,6 +7,7 @@ import { Section } from "./ui/Section";
 import { CategoryTags, CollabBadge, StackList } from "./ui/Tags";
 import { ProjectVisual } from "./visuals";
 import { GithubIcon } from "./icons";
+import { ProjectLinks } from "./ui/ProjectLinks";
 
 export function SelectedWork({ lang }: { lang: Lang }) {
   const t = ui[lang];
@@ -45,25 +46,32 @@ export function SelectedWork({ lang }: { lang: Lang }) {
                     {p.kind === "collaborative" && <CollabBadge text={t.project.collaborative} />}
                   </div>
                   <StackList items={p.stack} className="mt-4" />
+                  {p.keyResult && (
+                    <div className="mt-6 max-w-[56ch] border-l-2 border-plum pl-4">
+                      <p className="font-display text-[1.25rem] leading-snug text-ink md:text-[1.4rem]">{p.keyResult.value[lang]}</p>
+                      <p className="mt-1 text-[0.82rem] text-muted">{p.keyResult.note[lang]}</p>
+                    </div>
+                  )}
                 </div>
                 <div data-reveal style={{ ["--d" as string]: "240ms" }} className="mt-7 flex flex-wrap items-center gap-3">
+                  <ProjectLinks links={p.links} lang={lang} />
                   {p.github ? (
                     <a
                       href={p.github}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group inline-flex items-center gap-2 rounded-full border border-ink/25 px-5 py-2.5 text-[0.9rem] font-semibold text-ink transition-all duration-300 hover:-translate-y-0.5 hover:border-plum hover:text-plum"
+                      className="group inline-flex min-h-[44px] items-center gap-2 rounded-full border border-ink/25 px-5 py-2.5 text-[0.9rem] font-semibold text-ink transition-all duration-300 hover:-translate-y-0.5 hover:border-plum hover:text-plum"
                     >
                       <GithubIcon size={15} /> {t.project.github}
                     </a>
-                  ) : (
+                  ) : p.links?.length ? null : (
                     <span className="inline-flex items-center gap-2 rounded-full border border-dashed border-line px-4 py-2.5 text-[0.85rem] text-muted">
                       <Lock size={14} aria-hidden /> {t.project.confidential}
                     </span>
                   )}
                   <Link
                     href={detail}
-                    className="group inline-flex items-center gap-2 rounded-full bg-plum px-5 py-2.5 text-[0.9rem] font-semibold text-on-plum transition-all duration-300 hover:-translate-y-0.5 hover:bg-ink"
+                    className="group inline-flex min-h-[44px] items-center gap-2 rounded-full bg-plum px-5 py-2.5 text-[0.9rem] font-semibold text-on-plum transition-all duration-300 hover:-translate-y-0.5 hover:bg-ink"
                   >
                     {t.project.details}
                     <ArrowUpRight size={16} className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />

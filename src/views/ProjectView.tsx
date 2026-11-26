@@ -11,6 +11,7 @@ import { Header } from "@/components/Header";
 import { GithubIcon } from "@/components/icons";
 import { RevealObserver } from "@/components/RevealObserver";
 import { CategoryTags, CollabBadge } from "@/components/ui/Tags";
+import { ProjectLinks } from "@/components/ui/ProjectLinks";
 import { ProjectVisual } from "@/components/visuals";
 
 /** "0.6696" → "0,6696" and "8,000+" → "8 000+" in French. */
@@ -90,17 +91,18 @@ export function ProjectView({ lang, project: p }: { lang: Lang; project: Project
                 <dt className="text-muted">{t.project.stack}</dt>
                 <dd className="mt-1 font-semibold leading-relaxed">{p.stack.join(", ")}</dd>
               </div>
-              <div className="border-t border-line pt-5">
+              <div className="flex flex-wrap gap-2.5 border-t border-line pt-5">
+                <ProjectLinks links={p.links} lang={lang} size="sm" />
                 {p.github ? (
                   <a
                     href={p.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full bg-plum px-4 py-2.5 font-semibold text-on-plum transition-colors duration-300 hover:bg-ink"
+                    className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-plum px-4 py-2.5 font-semibold text-on-plum transition-colors duration-300 hover:bg-ink"
                   >
                     <GithubIcon size={15} /> {t.project.viewOnGithub}
                   </a>
-                ) : (
+                ) : p.links?.length ? null : (
                   <p className="inline-flex items-center gap-2 text-muted">
                     <Lock size={15} className="shrink-0" aria-hidden /> {t.project.confidential}
                   </p>
@@ -148,6 +150,12 @@ export function ProjectView({ lang, project: p }: { lang: Lang; project: Project
               </ul>
             </Block>
             <Block title={b.results}>
+              {p.keyResult && (
+                <div className="mb-6 border-l-2 border-plum pl-4">
+                  <p className="font-display text-[1.5rem] leading-snug text-ink">{p.keyResult.value[lang]}</p>
+                  <p className="mt-1 text-[0.88rem] text-muted">{p.keyResult.note[lang]}</p>
+                </div>
+              )}
               {p.metrics && (
                 <dl className="mb-6 grid grid-cols-2 gap-4 sm:grid-cols-3">
                   {p.metrics.map((m) => (
@@ -178,6 +186,13 @@ export function ProjectView({ lang, project: p }: { lang: Lang; project: Project
             </Block>
             <Block title={b.links}>
               <ul className="grid gap-2">
+                {p.links?.map((l) => (
+                  <li key={l.href}>
+                    <a href={l.href} target="_blank" rel="noopener noreferrer" className="link-underline font-semibold text-plum">
+                      {l.label[lang]}
+                    </a>
+                  </li>
+                ))}
                 {p.github && (
                   <li>
                     <a href={p.github} target="_blank" rel="noopener noreferrer" className="link-underline font-semibold text-plum">
