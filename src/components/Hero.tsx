@@ -1,16 +1,21 @@
 import Image from "next/image";
-import { ArrowDown, Download, Mail, MapPin } from "lucide-react";
+import { ArrowDown, FileText, Mail, MapPin } from "lucide-react";
 import type { Lang } from "@/i18n/config";
 import { ui } from "@/i18n/ui";
 import { profile, profileText } from "@/content/profile";
+import { publicFile } from "@/lib/files";
 import { GithubIcon, LinkedinIcon } from "./icons";
 import { DataFlowMotif } from "./visuals/DataFlowMotif";
 
 const btn = "group inline-flex items-center gap-2 rounded-full border px-5 py-2.5 text-[0.92rem] font-semibold transition-all duration-300";
 
-export function Hero({ lang, cvHref }: { lang: Lang; cvHref?: string }) {
+export function Hero({ lang }: { lang: Lang; cvHref?: string }) {
   const t = ui[lang];
   const p = profileText[lang];
+  const cvLinks = [
+    { lang: "fr", label: "CV Français", href: publicFile(profile.cv.fr), aria: lang === "fr" ? "Ouvrir le CV en français (PDF)" : "Open the French CV (PDF)" },
+    { lang: "en", label: "CV English", href: publicFile(profile.cv.en), aria: lang === "fr" ? "Ouvrir le CV en anglais (PDF)" : "Open the English CV (PDF)" },
+  ];
   return (
     <section id="home" aria-label={t.nav.home} className="relative overflow-hidden">
       <div
@@ -42,10 +47,23 @@ export function Hero({ lang, cvHref }: { lang: Lang; cvHref?: string }) {
               {t.hero.viewProjects}
               <ArrowDown size={16} className="transition-transform duration-300 group-hover:translate-y-0.5" aria-hidden />
             </a>
-            {cvHref && (
-              <a href={cvHref} target="_blank" rel="noopener noreferrer" className={`${btn} border-ink/25 text-ink hover:border-plum hover:text-plum`}>
-                <Download size={16} aria-hidden /> {t.cv.download}
-              </a>
+            {/* Both CV versions, whatever the page language. The PDF opens in the browser's viewer
+                (view + download on mobile and desktop); `download` is not forced so phones can preview it. */}
+            {cvLinks.map((c) =>
+              c.href ? (
+                <a
+                  key={c.lang}
+                  href={c.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  hrefLang={c.lang}
+                  type="application/pdf"
+                  aria-label={c.aria}
+                  className={`${btn} min-h-[44px] border-ink/25 text-ink hover:border-plum hover:text-plum`}
+                >
+                  <FileText size={16} aria-hidden /> {c.label}
+                </a>
+              ) : null,
             )}
             <a href="#contact" className={`${btn} border-transparent px-2 text-ink hover:text-plum`}>
               <span className="link-underline">{t.hero.contact}</span>
