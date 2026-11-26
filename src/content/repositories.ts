@@ -1,21 +1,24 @@
 // OTHER REPOSITORIES: compact list under "Selected Work".
 import type { Localized } from "@/i18n/config";
+import type { ProjectLink } from "./projects";
 
 export type Repository = {
   number: string;
   title: string;
   stack: string[];
   github: string;
+  links?: ProjectLink[]; // live demo / download buttons (open in a new tab)
   collaborative?: boolean;
   text: Localized<{ summary: string; category: string }>;
 };
 
 export const repositories: Repository[] = [
   {
-    number: "07",
+    number: "08",
     title: "Smart Home IoT Security",
     stack: ["Python", "MQTT", "Node-RED", "Docker", "TLS"],
     github: "https://github.com/aya-haiti/smart-home-iot-security",
+    links: [{ kind: "demo", href: "https://smart-home-iot-security-zeta.vercel.app", label: { en: "Live demo", fr: "Démo en ligne" } }],
     text: {
       en: {
         category: "IoT & Cybersecurity",
@@ -28,7 +31,7 @@ export const repositories: Repository[] = [
     },
   },
   {
-    number: "08",
+    number: "09",
     title: "IoT Chatbot on Azure",
     stack: ["Python", "Azure", "Bot Framework"],
     github: "https://github.com/aya-haiti/iot-chatbot-azure",
@@ -44,10 +47,11 @@ export const repositories: Repository[] = [
     },
   },
   {
-    number: "09",
+    number: "10",
     title: "Pomodoro Project Manager",
     stack: ["Python", "PySide6", "MySQL"],
     github: "https://github.com/aya-haiti/pomodoro-project-manager",
+    links: [{ kind: "download", href: "https://github.com/aya-haiti/pomodoro-project-manager/releases/tag/v1.0.0", label: { en: "Download app", fr: "Télécharger l’application" } }],
     text: {
       en: {
         category: "Desktop App",
@@ -60,7 +64,7 @@ export const repositories: Repository[] = [
     },
   },
   {
-    number: "10",
+    number: "11",
     title: "PFE Management System",
     stack: ["Java", "Database", "Web app"],
     github: "https://github.com/aya-haiti/pfe-management-system",
@@ -77,10 +81,11 @@ export const repositories: Repository[] = [
     },
   },
   {
-    number: "11",
+    number: "12",
     title: "Bank Management System",
     stack: ["C", "File handling"],
     github: "https://github.com/aya-haiti/bank-management-system-c",
+    links: [{ kind: "download", href: "https://github.com/aya-haiti/bank-management-system-c/releases/tag/v1.0.0", label: { en: "Download app", fr: "Télécharger l’application" } }],
     text: {
       en: {
         category: "Systems Programming",

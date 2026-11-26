@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-//  SELECTED WORK: the 6 featured projects and their detail pages.
+//  SELECTED WORK: the featured projects and their detail pages.
 //  Facts (stack, links, team, metrics) are shared between languages;
 //  only the wording is translated.
 //  Rule: write only facts you can defend in an interview.
@@ -7,7 +7,12 @@
 // ─────────────────────────────────────────────────────────────
 import type { Localized } from "@/i18n/config";
 
-export type VisualKey = "extraction" | "dataPipeline" | "rag" | "can" | "attendify" | "odoo";
+export type VisualKey = "extraction" | "dataPipeline" | "rag" | "can" | "attendify" | "odoo" | "logitrack";
+
+// Public links shown as buttons on the card and the detail page (all open in a new tab).
+//   demo     → a deployed, working web application
+//   download → a GitHub Release page with the packaged application
+export type ProjectLink = { kind: "demo" | "download"; href: string; label: Localized };
 
 export type ProjectText = {
   title: string;
@@ -31,6 +36,8 @@ export type Project = {
   stack: string[];
   visual: VisualKey;
   github?: string; // undefined = code not public
+  links?: ProjectLink[];
+  keyResult?: { value: Localized; note: Localized }; // highlighted figure + its caveat
   kind: "internship" | "collaborative";
   team?: string[]; // only confirmed names
   supervisor?: string;
@@ -129,8 +136,106 @@ export const projects: Project[] = [
   },
   // ───────────────────────────── 02
   {
-    slug: "odoo-medical-management",
+    slug: "logitrack-ma",
     number: "02",
+    year: "2026",
+    stack: ["Python", "NumPy", "SciPy (SLSQP)", "OLS regression", "Next.js", "TypeScript", "Tailwind CSS", "Leaflet", "Vercel"],
+    visual: "logitrack",
+    links: [
+      { kind: "demo", href: "https://logitrack-ma.vercel.app", label: { en: "Explore the logistics platform", fr: "Découvrir la plateforme logistique" } },
+      { kind: "demo", href: "https://logitrack-optimizer.vercel.app", label: { en: "Try the marketing optimizer", fr: "Tester l’optimiseur marketing" } },
+    ],
+    keyResult: {
+      value: { en: "+6.4% predicted commission revenue at constant budget", fr: "+6,4 % de revenu de commission prédit à budget constant" },
+      note: {
+        en: "Model prediction on simulated data (25,747 → 27,386 MAD per month for a 50,000 MAD budget), not an observed commercial result.",
+        fr: "Prédiction d’un modèle sur données simulées (25 747 → 27 386 MAD par mois pour un budget de 50 000 MAD), pas un résultat commercial observé.",
+      },
+    },
+    kind: "collaborative",
+    text: {
+      en: {
+        title: "LogiTrack MA — Marketing Analytics & Logistics Platform",
+        summary:
+          "Academic project combining Data Science, Marketing Analytics and web development for a fictional Moroccan logistics marketplace (6% commission model). Revenue modeled with multiple regression and advertising saturation, then optimized under budget constraints. I built two interactive web apps: a logistics platform and a marketing decision-support tool.",
+        categories: ["Marketing Analytics", "Data Science", "Mathematical Optimization", "Web Development"],
+        context: "Academic team project · Marketing Analytics",
+        visualCaption: "Screenshots of the two deployed apps: logistics platform (home, simulated GPS tracking) and budget optimizer (50,000 MAD result)",
+        overview:
+          "LogiTrack MA is a fictional Moroccan marketplace that connects shippers with transport providers and earns a 6% commission per transaction. The team project studied how to allocate the monthly marketing budget across five channels (SEO, Google Ads, Facebook Ads, Email, Influencer marketing), using simulated data: 5,000 customer journeys and 52 weeks of marketing data.",
+        problem:
+          "With a fixed budget of 50,000 MAD per month, which channel mix maximizes commission revenue, knowing that each channel’s returns diminish as spending grows?",
+        contribution: [
+          "Multiple linear regression (OLS) of weekly revenue on channel spending.",
+          "Advertising saturation modeling with diminishing marginal returns (exponential response).",
+          "Marketing budget optimization under constraints with Python and SciPy.",
+          "Interpretation of the optimization results and recommendations.",
+          "Development of the LogiTrack MA logistics marketplace prototype.",
+          "Development of the marketing budget optimizer web application.",
+        ],
+        approach: [
+          "Revenue modeled as b0 + Σ b_c · (1 − exp(−spend_c / k_c)), estimated by OLS on 52 weeks of simulated data.",
+          "Budget maximized with scipy.optimize (SLSQP): total budget fixed, each channel kept between 50% and 150% of its initial level and below its saturation threshold.",
+          "Optimizer app: Next.js interface calling a Python serverless function that runs the same model; any budget from 20,000 to 85,000 MAD can be simulated and compared with the initial allocation.",
+          "Logistics platform: shipment request (departure, destination, goods, weight, date), simulated carrier offers with sorting, vehicle filter and side-by-side comparison, fastest vs cheapest route on a Leaflet map, simulated booking and payment, and simulated GPS tracking with an animated truck and delivery steps.",
+          "Shipper and carrier spaces in the prototype: a carrier status update is reflected in the customer’s tracking page.",
+        ],
+        pipeline: ["Simulated data", "OLS + saturation model", "SLSQP optimization", "Decision-support web app"],
+        results: [
+          "The model recommends shifting budget toward Google Ads and Influencer marketing and reducing the other channels.",
+          "Predicted monthly commission revenue rises from 25,747 MAD to 27,386 MAD (about +6.4%) with the same 50,000 MAD budget.",
+          "These are model predictions on simulated data, not measured commercial results or proven causal effects.",
+          "Two deployed web apps: an interactive marketplace prototype (simulated offers, payments and tracking) and the budget optimizer.",
+        ],
+        lessons: [
+          "Diminishing returns change the answer: the best channel is not the one with the highest average return.",
+          "Turning a notebook model into an app forces clear assumptions, bounds and input validation.",
+        ],
+      },
+      fr: {
+        title: "LogiTrack MA — Marketing Analytics & Logistics Platform",
+        summary:
+          "Projet académique combinant Data Science, Marketing Analytics et développement web. Modélisation des revenus par régression multiple, prise en compte de la saturation publicitaire et optimisation budgétaire sous contraintes. Développement de deux applications web interactives : une plateforme logistique et un outil d’aide à la décision marketing.",
+        categories: ["Marketing Analytics", "Data Science", "Optimisation mathématique", "Développement web"],
+        context: "Projet académique en équipe · Marketing Analytics",
+        visualCaption: "Captures des deux applications déployées : plateforme logistique (accueil, suivi GPS simulé) et optimiseur budgétaire (résultat pour 50 000 MAD)",
+        overview:
+          "LogiTrack MA est une place de marché logistique marocaine fictive qui relie expéditeurs et transporteurs, rémunérée par une commission de 6 % sur chaque transaction. Le projet d’équipe étudie la répartition du budget marketing mensuel entre cinq canaux (SEO, Google Ads, Facebook Ads, e-mail, influence) à partir de données simulées : 5 000 parcours clients et 52 semaines de données marketing.",
+        problem:
+          "Avec un budget fixe de 50 000 MAD par mois, quelle répartition entre les canaux maximise le revenu de commission, sachant que le rendement de chaque canal diminue quand la dépense augmente ?",
+        contribution: [
+          "Régression linéaire multiple (MCO / OLS) du revenu hebdomadaire sur les dépenses par canal.",
+          "Modélisation de la saturation publicitaire et des rendements marginaux décroissants (réponse exponentielle).",
+          "Optimisation du budget marketing sous contraintes avec Python et SciPy.",
+          "Interprétation des résultats d’optimisation et recommandations.",
+          "Développement du prototype de plateforme logistique LogiTrack MA.",
+          "Développement de l’application web d’optimisation du budget marketing.",
+        ],
+        approach: [
+          "Revenu modélisé par b0 + Σ b_c · (1 − exp(−dépense_c / k_c)), estimé par MCO sur 52 semaines de données simulées.",
+          "Maximisation avec scipy.optimize (SLSQP) : budget total fixé, chaque canal entre 50 % et 150 % de son niveau initial et sous son seuil de saturation.",
+          "Application d’optimisation : interface Next.js appelant une fonction Python serverless qui exécute le même modèle ; tout budget de 20 000 à 85 000 MAD peut être simulé et comparé à la répartition initiale.",
+          "Plateforme logistique : demande d’expédition (départ, destination, marchandise, poids, date), offres de transporteurs simulées avec tri, filtre par véhicule et comparaison côte à côte, trajet le plus rapide ou le plus économique sur carte Leaflet, réservation et paiement simulés, suivi GPS simulé avec camion animé et étapes de livraison.",
+          "Espaces expéditeur et transporteur dans le prototype : une mise à jour du statut par le transporteur se répercute sur le suivi client.",
+        ],
+        pipeline: ["Données simulées", "Modèle MCO + saturation", "Optimisation SLSQP", "Application d’aide à la décision"],
+        results: [
+          "Le modèle recommande de réallouer le budget vers Google Ads et l’influence, et de réduire les autres canaux.",
+          "Le revenu de commission mensuel prédit passe de 25 747 MAD à 27 386 MAD (environ +6,4 %) avec le même budget de 50 000 MAD.",
+          "Il s’agit de prédictions d’un modèle sur données simulées, pas de résultats commerciaux mesurés ni d’effets causaux démontrés.",
+          "Deux applications web déployées : un prototype interactif de place de marché (offres, paiements et suivi simulés) et l’optimiseur budgétaire.",
+        ],
+        lessons: [
+          "Les rendements décroissants changent la réponse : le meilleur canal n’est pas celui qui a le meilleur rendement moyen.",
+          "Transformer un modèle de notebook en application oblige à expliciter les hypothèses, les bornes et la validation des entrées.",
+        ],
+      },
+    },
+  },
+  // ───────────────────────────── 03
+  {
+    slug: "odoo-medical-management",
+    number: "03",
     year: "2024",
     stack: ["Odoo 16", "Python", "XML", "PostgreSQL", "Docker"],
     visual: "odoo",
@@ -178,10 +283,10 @@ export const projects: Project[] = [
       },
     },
   },
-  // ───────────────────────────── 03
+  // ───────────────────────────── 04
   {
     slug: "software-engineering-rag-chatbot",
-    number: "03",
+    number: "04",
     year: "2025",
     stack: ["Python", "PyTorch", "TensorFlow", "FLAN-T5", "LoRA", "FAISS", "BM25", "Hugging Face", "Gradio"],
     visual: "rag",
@@ -248,14 +353,15 @@ export const projects: Project[] = [
       },
     },
   },
-  // ───────────────────────────── 04
+  // ───────────────────────────── 05
   {
     slug: "job-intelligent-data-pipeline",
-    number: "04",
+    number: "05",
     year: "2025",
     stack: ["Python", "Apache Airflow", "MinIO", "PostgreSQL", "Docker", "Power BI"],
     visual: "dataPipeline",
     github: "https://github.com/aya-haiti/job-intelligent-data-pipeline",
+    links: [{ kind: "demo", href: "https://job-intelligent.vercel.app", label: { en: "Live demo", fr: "Démo en ligne" } }],
     kind: "collaborative",
     team: ["Aya Haiti", "Hasnae El Ballaoui"],
     text: {
@@ -329,14 +435,18 @@ export const projects: Project[] = [
       },
     },
   },
-  // ───────────────────────────── 05
+  // ───────────────────────────── 06
   {
     slug: "attendify-face-recognition",
-    number: "05",
+    number: "06",
     year: "2024",
     stack: ["Python", "OpenCV", "Dlib", "Haar Cascade", "MySQL", "Tkinter"],
     visual: "attendify",
     github: "https://github.com/aya-haiti/attendify-face-recognition",
+    links: [
+      { kind: "demo", href: "https://attendify-vert.vercel.app", label: { en: "Live web demo", fr: "Démo web en ligne" } },
+      { kind: "download", href: "https://github.com/aya-haiti/attendify-face-recognition/releases/tag/v1.0.0", label: { en: "Desktop version", fr: "Version desktop" } },
+    ],
     kind: "collaborative",
     team: ["Aya Haiti", "Zaynab Ait Addi", "Rim Mazgout", "Hasnae Elballaoui"],
     text: {
@@ -378,14 +488,15 @@ export const projects: Project[] = [
       },
     },
   },
-  // ───────────────────────────── 06
+  // ───────────────────────────── 07
   {
     slug: "can-2025-prediction",
-    number: "06",
+    number: "07",
     year: "2025",
     stack: ["Python", "Pandas", "NumPy", "scikit-learn", "Random Forest", "Matplotlib"],
     visual: "can",
     github: "https://github.com/aya-haiti/can-2025-prediction",
+    links: [{ kind: "demo", href: "https://can-2025-prediction.vercel.app", label: { en: "Live demo", fr: "Démo en ligne" } }],
     kind: "collaborative",
     team: ["Aya Haiti", "Hasnae Elballaoui", "Mohammed Oulhadej", "Salma Nechda"],
     metrics: [{ label: { en: "Historical matches", fr: "Matchs historiques" }, value: "8,000+" }],
