@@ -14,7 +14,7 @@ export type Repository = {
 
 export const repositories: Repository[] = [
   {
-    number: "08",
+    number: "09",
     title: "Smart Home IoT Security",
     stack: ["Python", "MQTT", "Node-RED", "Docker", "TLS"],
     github: "https://github.com/aya-haiti/smart-home-iot-security",
@@ -31,7 +31,7 @@ export const repositories: Repository[] = [
     },
   },
   {
-    number: "09",
+    number: "10",
     title: "IoT Chatbot on Azure",
     stack: ["Python", "Azure", "Bot Framework"],
     github: "https://github.com/aya-haiti/iot-chatbot-azure",
@@ -47,7 +47,7 @@ export const repositories: Repository[] = [
     },
   },
   {
-    number: "10",
+    number: "11",
     title: "Pomodoro Project Manager",
     stack: ["Python", "PySide6", "MySQL"],
     github: "https://github.com/aya-haiti/pomodoro-project-manager",
@@ -64,7 +64,7 @@ export const repositories: Repository[] = [
     },
   },
   {
-    number: "11",
+    number: "12",
     title: "PFE Management System",
     stack: ["Java", "Database", "Web app"],
     github: "https://github.com/aya-haiti/pfe-management-system",
@@ -81,7 +81,7 @@ export const repositories: Repository[] = [
     },
   },
   {
-    number: "12",
+    number: "13",
     title: "Bank Management System",
     stack: ["C", "File handling"],
     github: "https://github.com/aya-haiti/bank-management-system-c",

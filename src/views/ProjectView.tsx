@@ -182,7 +182,7 @@ export function ProjectView({ lang, project: p }: { lang: Lang; project: Project
               <List items={x.lessons} />
             </Block>
             <Block title={b.visuals}>
-              <p className="text-muted">{t.project.visualsNote}</p>
+              <p className="text-muted">{p.visualsNote?.[lang] ?? t.project.visualsNote}</p>
             </Block>
             <Block title={b.links}>
               <ul className="grid gap-2">

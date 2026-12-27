@@ -7,7 +7,7 @@
 // ─────────────────────────────────────────────────────────────
 import type { Localized } from "@/i18n/config";
 
-export type VisualKey = "extraction" | "dataPipeline" | "rag" | "can" | "attendify" | "odoo" | "logitrack";
+export type VisualKey = "extraction" | "dataPipeline" | "rag" | "can" | "attendify" | "odoo" | "logitrack" | "gradia";
 
 // Public links shown as buttons on the card and the detail page (all open in a new tab).
 //   demo     → a deployed, working web application
@@ -35,6 +35,7 @@ export type Project = {
   year: string;
   stack: string[];
   visual: VisualKey;
+  visualsNote?: Localized; // replaces the default "schematic" note when the visual shows real screenshots
   github?: string; // undefined = code not public
   links?: ProjectLink[];
   keyResult?: { value: Localized; note: Localized }; // highlighted figure + its caveat
@@ -234,8 +235,104 @@ export const projects: Project[] = [
   },
   // ───────────────────────────── 03
   {
-    slug: "odoo-medical-management",
+    slug: "gradia-progressive-delivery",
     number: "03",
+    year: "2026",
+    stack: ["Kubernetes", "Azure AKS", "Argo Rollouts", "Istio", "Prometheus", "Grafana", "Docker", "GitHub Actions", "FastAPI", "TypeScript", "React"],
+    visual: "gradia",
+    visualsNote: {
+      en: "The images above are real screenshots of the dashboard connected to the AKS cluster.",
+      fr: "Les images ci-dessus sont de vraies captures du dashboard relié au cluster AKS.",
+    },
+    github: "https://github.com/aya-haiti/gradia-progressive-delivery",
+    links: [
+      { kind: "demo", href: "https://gradia-progressive-delivery.vercel.app", label: { en: "Visit the project site", fr: "Voir le site du projet" } },
+      { kind: "demo", href: "https://gradia-progressive-delivery.vercel.app/demo", label: { en: "Try the simulated demo", fr: "Tester la démo simulée" } },
+    ],
+    keyResult: {
+      value: { en: "9 errors in 200 requests during the failure, 0 in 200 after the rollback", fr: "9 erreurs sur 200 requêtes pendant la panne, 0 sur 200 après le retour arrière" },
+      note: {
+        en: "Measured on the AKS cluster, with a deliberately faulty version receiving 20% of the traffic. The rollback was triggered manually.",
+        fr: "Mesuré sur le cluster AKS, avec une version volontairement défectueuse recevant 20 % du trafic. Le retour arrière a été lancé manuellement.",
+      },
+    },
+    kind: "collaborative",
+    team: ["Aya Haiti", "Salma Nechda", "Hasnae Elballaoui"],
+    text: {
+      en: {
+        title: "Gradia — Progressive Delivery on Kubernetes",
+        summary:
+          "Releasing a new version to everyone at once exposes every user to its bugs. Gradia sends it a small share of the traffic first, measures errors and latency, then moves forward or rolls back. Tested on a real Azure Kubernetes Service cluster with Canary and Blue/Green strategies.",
+        categories: ["DevOps", "Cloud Computing", "Kubernetes"],
+        context: "Academic team project · DevOps & Cloud Computing",
+        visualCaption: "Dashboard connected to the AKS cluster: errors during the failure, rollback to V1, then no errors",
+        overview:
+          "Gradia is a three-person project that deploys two versions of an API on a two-node AKS cluster and controls how traffic moves from one to the other. A web dashboard shows the versions, traffic, errors and latency. The public demo is a simulation that runs in the browser, without a cluster.",
+        problem:
+          "How can a new version go to production while limiting the number of users affected if it is faulty, and keeping a stable version ready at all times?",
+        contribution: [
+          "Set up the AKS cluster with Argo Rollouts and Istio.",
+          "Configured the Canary (5, 20, 50, 100%) and Blue/Green strategies.",
+          "Ran the failure and rollback tests and measured the results.",
+          "Set up the web dashboard used to follow and control deployments.",
+        ],
+        approach: [
+          "Canary: Argo Rollouts changes the traffic weights and Istio distributes the requests between V1 and V2.",
+          "Blue/Green: V2 starts next to V1 and is tested separately, then the switch is immediate.",
+          "Prometheus analysis at 20% and 50% of the traffic: fewer than 1% errors and a p95 latency under 300 ms are required to continue.",
+          "Dashboard actions on the real cluster require confirmation, and its Kubernetes permissions only allow changes to the two rollouts.",
+        ],
+        pipeline: ["GitHub Actions", "Docker Hub", "AKS cluster", "Argo Rollouts + Istio", "Prometheus analysis", "Promotion or rollback"],
+        results: [
+          "Healthy Canary: 0 errors in 400 requests across the four traffic steps.",
+          "Faulty V2 at 20% of the traffic: 9 errors in 200 requests (4.5%), then 0 in 200 after the rollback.",
+          "Blue/Green: 20 out of 20 responses came from the expected version, after the switch and after the rollback.",
+        ],
+        lessons: [
+          "Traffic share and number of pods are two separate settings: Istio can send 5% of requests to a single pod.",
+          "On a small sample, the measured share differs from the configured one: 11 requests out of 100 at the 5% step.",
+        ],
+      },
+      fr: {
+        title: "Gradia — Déploiement progressif sur Kubernetes",
+        summary:
+          "Publier une nouvelle version pour tout le monde d’un coup expose tous les utilisateurs à ses erreurs. Gradia lui envoie d’abord une petite partie du trafic, mesure les erreurs et la latence, puis avance ou revient en arrière. Projet testé sur un vrai cluster Azure Kubernetes Service, avec les stratégies Canary et Blue/Green.",
+        categories: ["DevOps", "Cloud Computing", "Kubernetes"],
+        context: "Projet académique en équipe · DevOps & Cloud Computing",
+        visualCaption: "Dashboard relié au cluster AKS : erreurs pendant la panne, retour à V1, puis aucune erreur",
+        overview:
+          "Gradia est un projet réalisé à trois. Il déploie deux versions d’une API sur un cluster AKS de deux nœuds et contrôle le passage du trafic de l’une à l’autre. Un dashboard web affiche les versions, le trafic, les erreurs et la latence. La démo publique est une simulation qui tourne dans le navigateur, sans cluster.",
+        problem:
+          "Comment mettre une nouvelle version en production en limitant le nombre d’utilisateurs touchés si elle est défectueuse, tout en gardant une version stable toujours prête ?",
+        contribution: [
+          "Mise en place du cluster AKS avec Argo Rollouts et Istio.",
+          "Configuration des stratégies Canary (5, 20, 50, 100 %) et Blue/Green.",
+          "Essais de panne et de retour arrière, avec mesure des résultats.",
+          "Mise en place du dashboard web de suivi et de pilotage des déploiements.",
+        ],
+        approach: [
+          "Canary : Argo Rollouts change les poids du trafic et Istio répartit les requêtes entre V1 et V2.",
+          "Blue/Green : V2 démarre à côté de V1 et se teste à part, puis la bascule est immédiate.",
+          "Analyse Prometheus à 20 % et 50 % du trafic : il faut moins de 1 % d’erreurs et une latence p95 inférieure à 300 ms pour continuer.",
+          "Sur le cluster réel, les actions du dashboard demandent une confirmation, et ses droits Kubernetes ne permettent de modifier que les deux Rollouts.",
+        ],
+        pipeline: ["GitHub Actions", "Docker Hub", "Cluster AKS", "Argo Rollouts + Istio", "Analyse Prometheus", "Promotion ou retour arrière"],
+        results: [
+          "Canary sain : 0 erreur sur 400 requêtes, sur les quatre paliers de trafic.",
+          "V2 défectueuse à 20 % du trafic : 9 erreurs sur 200 requêtes (4,5 %), puis 0 sur 200 après le retour arrière.",
+          "Blue/Green : 20 réponses sur 20 viennent de la version attendue, après la bascule comme après le retour.",
+        ],
+        lessons: [
+          "La part de trafic et le nombre de pods sont deux réglages distincts : Istio peut envoyer 5 % des requêtes vers un seul pod.",
+          "Sur un petit échantillon, la part mesurée s’écarte de la part configurée : 11 requêtes sur 100 au palier de 5 %.",
+        ],
+      },
+    },
+  },
+  // ───────────────────────────── 04
+  {
+    slug: "odoo-medical-management",
+    number: "04",
     year: "2024",
     stack: ["Odoo 16", "Python", "XML", "PostgreSQL", "Docker"],
     visual: "odoo",
@@ -283,10 +380,10 @@ export const projects: Project[] = [
       },
     },
   },
-  // ───────────────────────────── 04
+  // ───────────────────────────── 05
   {
     slug: "software-engineering-rag-chatbot",
-    number: "04",
+    number: "05",
     year: "2025",
     stack: ["Python", "PyTorch", "TensorFlow", "FLAN-T5", "LoRA", "FAISS", "BM25", "Hugging Face", "Gradio"],
     visual: "rag",
@@ -353,10 +450,10 @@ export const projects: Project[] = [
       },
     },
   },
-  // ───────────────────────────── 05
+  // ───────────────────────────── 06
   {
     slug: "job-intelligent-data-pipeline",
-    number: "05",
+    number: "06",
     year: "2025",
     stack: ["Python", "Apache Airflow", "MinIO", "PostgreSQL", "Docker", "Power BI"],
     visual: "dataPipeline",
@@ -435,10 +532,10 @@ export const projects: Project[] = [
       },
     },
   },
-  // ───────────────────────────── 06
+  // ───────────────────────────── 07
   {
     slug: "attendify-face-recognition",
-    number: "06",
+    number: "07",
     year: "2024",
     stack: ["Python", "OpenCV", "Dlib", "Haar Cascade", "MySQL", "Tkinter"],
     visual: "attendify",
@@ -488,10 +585,10 @@ export const projects: Project[] = [
       },
     },
   },
-  // ───────────────────────────── 07
+  // ───────────────────────────── 08
   {
     slug: "can-2025-prediction",
-    number: "07",
+    number: "08",
     year: "2025",
     stack: ["Python", "Pandas", "NumPy", "scikit-learn", "Random Forest", "Matplotlib"],
     visual: "can",
